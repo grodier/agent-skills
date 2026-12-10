@@ -2,7 +2,7 @@
 name: explain
 description: Explain how part of a codebase works, or why it is the way it is, as a mental model a newcomer can work from.
 disable-model-invocation: true
-version: 0.1.0
+version: 0.1.1
 ---
 
 Answer "how does X work?" or "why is X like this?" for an engineer new to this area who needs to start working in it, not a line-by-line tour. Load `plain-language`. Read the knowledge base named in the repo's `## Agent skills` block first.
@@ -34,4 +34,4 @@ Done when every claim is anchored to a file, commit, PR or issue, or marked as i
 
 ## 4. Offer to record
 
-If the answer surfaced a domain term missing from the glossary, or a decision that passes the ADR test (hard to reverse, surprising, a real trade-off), offer to add it. Write only when the user agrees.
+If the answer surfaced a rule a test or lint could enforce, offer that check first. Otherwise, for a domain term missing from the glossary, or a decision that passes the ADR test (hard to reverse, surprising, a real trade-off), offer to add it. Write only when the user agrees.

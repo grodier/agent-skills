@@ -2,7 +2,7 @@
 name: retro
 description: Retrospective on recent work: score PRs, find what slowed or misled the agent, and propose one change to the repo's environment or to these skills.
 disable-model-invocation: true
-version: 0.1.0
+version: 0.1.1
 ---
 
 Look back over a window of work (default: since the last retro, or 7 days) and leave the environment better for the next run. Load `plain-language` for the report.
@@ -30,6 +30,7 @@ Look in each category; a finding needs evidence from step 1.
 - **Navigation:** time spent finding a file or fact a pointer in the Agent skills block or the knowledge base would have given.
 - **Tool economy:** a large or repeated tool call a script or make target could replace.
 - **Information access:** something the agent needed but could not see (logs, a browser, a service).
+- **Knowledge base:** glossary entries and ADRs no session opened or cited in the window; entries whose code identifier is gone; ADRs a test or lint could now carry. Recommend converting or deleting only once usage is clear across several retros.
 - **Always-loaded files:** lines in `AGENTS.md`/`CLAUDE.md` that belong in a skill, the conventions doc, or a check; lines that change nothing.
 
 ## 4. Propose

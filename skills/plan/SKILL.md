@@ -2,7 +2,7 @@
 name: plan
 description: Shape an idea into a spec and buildable slice issues before any code is written.
 disable-model-invocation: true
-version: 0.1.0
+version: 0.2.0
 ---
 
 Turn an idea into work an agent can build without asking you anything. Planning ends when every slice names what "done" looks like and how it will be shown.
@@ -47,7 +47,7 @@ One sub-issue per slice from the slice template in [SLICING.md](SLICING.md), lin
 
 ## 7. Record knowledge
 
-Follow [KNOWLEDGE.md](KNOWLEDGE.md): add glossary terms that were sharpened, and an ADR for each decision that passes the three-part test.
+Follow [KNOWLEDGE.md](KNOWLEDGE.md). For each decision, name the type, test or lint that will carry it, and add that check to its slice's acceptance checks. Add glossary terms that were sharpened, and an ADR only for a decision no check can carry that passes the three-part test.
 
 ## 8. Builder check
 
