@@ -39,11 +39,16 @@ The Writing core sits in the always-loaded file on purpose: a pointer alone fire
 
 - **One repo:** copy `skills/*` into that repo's `.claude/skills/`.
 - **Every repo, local machine:** symlink or copy `skills/*` into `~/.claude/skills/`.
-- **Cloud sessions:** add this repo to the environment's repositories, then in its setup script:
+- **Cloud sessions:** put this at the top of the environment's setup script. It uses the session's checkout of this repo when one is selected (so you can test unmerged skill changes), and otherwise clones it:
   ```bash
-  if [ -d agent-skills ]; then mkdir -p ~/.claude/skills && ln -sfn "$PWD"/agent-skills/skills/* ~/.claude/skills/; fi
+  src=agent-skills
+  if [ ! -d "$src/skills" ]; then
+    src="$HOME/.claude/agent-skills"
+    git -C "$src" pull -q 2>/dev/null || git clone -q --depth 1 https://github.com/grodier/agent-skills "$src" || true
+  fi
+  if [ -d "$src/skills" ]; then mkdir -p ~/.claude/skills && ln -sfn "$(cd "$src" && pwd)"/skills/* ~/.claude/skills/; fi
   ```
-  Not yet verified that cloud sessions load `~/.claude/skills`. Check once with a session that lists its skills.
+  Skills you type (`/plan`, `/build`, `/explain`, `/retro`) don't appear in the agent's own skill list; that is expected.
 
 ## Iterating
 
