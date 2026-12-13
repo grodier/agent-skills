@@ -1,7 +1,7 @@
 ---
 name: review
 description: Review a diff before a PR is opened, or anyone's PR when asked: does it work and match the ask, then design, tests, comments and repo conventions.
-version: 0.1.0
+version: 0.2.0
 ---
 
 Judge a change against what was asked and how this codebase should grow. Bugs found by the built-in code review stay there; this review owns fit, design and craft. Load `plain-language` for the findings.
@@ -21,8 +21,18 @@ Stop deeper axes from burying a failure on an earlier one.
 1. **Works and matches the ask.** Each acceptance check is met and its evidence is real (test exists and asserts it; screenshot shows it). Nothing out of scope slipped in. Behaviour the ask implies but didn't state is handled or flagged.
 2. **Design.** Logic sits behind a public interface that can be tested without its internals. Dependencies are passed in rather than reached for (inversion of control, dependency injection) where that makes testing or change easier. Repetition is removed where the copies would change together, and left where they would drift apart. Say what should be refactored, now or as a follow-up, and why.
 3. **Tests.** Each test goes through the public interface and would fail if the behaviour broke and survive a refactor that kept it. Expected values come from an independent source, never recomputed from the code (a **tautology**). Tests pinned to markup, class names or private helpers are findings.
-4. **Comments and docs.** Comments only on public API, saying why, never what. No narration of the change, no history, no restating the code. New docs only where a reader would otherwise be stuck; the PR holds the rest.
+4. **Comments and docs.** Comments get their own pass, below; leave them to it. New docs only where a reader would otherwise be stuck; the PR holds the rest.
 5. **Conventions.** Every rule in the conventions doc, glossary terms used for names, ADRs respected or explicitly superseded.
+
+## Comment pass
+
+Run in its own fresh subagent, alongside the review, given only the diff and the output of `scripts/added-comments.sh <base>`, which lists every comment line the diff adds. Judge each listed comment, grouping lines that form one comment. The default is **cut**. Keep a comment only if all three hold:
+
+1. It documents exported API, or it says why: a constraint, a trap or a reason the code can't show.
+2. No rename or restructure would make it unnecessary.
+3. It doesn't restate the code next to it.
+
+Report every comment as **cut** (a fix finding) or **keep** with the rule-1 reason in a few words. Comments the repo's tools require, such as Go package comments, are keeps. Done when every listed line has a verdict.
 
 ## Findings
 
@@ -33,4 +43,4 @@ Each finding: file and line, what is wrong, why it matters, and a disposition:
 
 Lead with a one-line verdict: ready, ready after fixes, or rethink (with the reason).
 
-Done when every axis has been applied to every changed file, and each finding carries a disposition. On another person's PR, post comments only when the user asks; otherwise reply with the findings.
+Done when every axis has been applied to every changed file, the comment pass has a verdict for every added comment, and each finding carries a disposition. On another person's PR, post comments only when the user asks; otherwise reply with the findings.
