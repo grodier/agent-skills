@@ -52,4 +52,4 @@ The Writing core sits in the always-loaded file on purpose: a pointer alone fire
 
 ## Iterating
 
-`/retro` appends one row per PR to `retro/scores.jsonl` here and proposes one change per run. Each skill carries a `version` in its frontmatter; `/build` records the versions it used in every PR's scorecard, so a score can be traced to the version that produced it.
+`/retro` posts one row per PR to the [Retro log](../../issues?q=is%3Aissue+in%3Atitle+%22Retro+log%22) issue here and proposes one change per run. Each skill carries a `version` in its frontmatter; `/build` records the versions it used in every PR's scorecard, so a score can be traced to the version that produced it.
