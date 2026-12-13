@@ -7,7 +7,7 @@ version: 0.2.0
 
 Look back over a window of work (default: since the last retro, or 7 days) and leave the environment better for the next run. Load `plain-language` for the report.
 
-Scores live in the **Retro log**: the open issue of that title in grodier/agent-skills, one comment per retro, every repo together. Before step 1, add that repo to the session with write access if it isn't already, and read the log's latest comment: its date starts the default window and its scores are the baseline.
+Scores live in `retro/scores.jsonl` in grodier/agent-skills, one line per PR, every repo together. Before step 1, add that repo to the session with write access if it isn't already, and read the file on `main` plus any open PR that adds to it: the latest `retro` date starts the default window, and those lines are the baseline.
 
 ## 1. Gather, cheapest source first
 
@@ -20,7 +20,7 @@ Done when every PR in the window has a row and every failed CI run has a cause.
 
 ## 2. Score
 
-Grade the window with [RUBRIC.md](RUBRIC.md) and compare with the previous comments in the Retro log. Post one comment to the log: the window and repo, then a `jsonl` code block with one line per PR (`pr`, `tier`, `skills`, each dimension's score, `evidence`, `handed_back`, a short `note`). Create the issue if it's missing. No session links or personal details: the repo is public.
+Grade the window with [RUBRIC.md](RUBRIC.md) and compare with the baseline. Append one line per PR to `retro/scores.jsonl`, with these keys every time so the file can feed a dashboard: `retro` (date), `window`, `repo`, `pr`, `tier`, `skills`, `ci_red`, `nudges`, `comment_density`, `rework` (a score, or `null` when not measured), `evidence`, `handed_back`, and a short `note`. Commit the lines on a branch and open a PR with them, so they don't wait on the change the user picks. No session links or personal details: the repo is public.
 
 ## 3. Find candidates
 
@@ -39,4 +39,4 @@ Look in each category; a finding needs evidence from step 1.
 
 Rank candidates by cost to the user (nudges and hand-backs first, then CI red, then tokens). Recommend **exactly one** change, naming the rubric dimension it should move and by how much. List up to four others in a line each.
 
-Done when the user has the score trend, one recommended change with its target dimension, and the short list. Make the change only when the user says so; a change to a skill bumps its `version`. Add the user's decision to your Retro log comment, and link that comment from any PR that makes the change.
+Done when the user has the score trend, one recommended change with its target dimension, and the short list. Make the change only when the user says so; a change to a skill bumps its `version`. Name the user's decision in the scores PR, and link that PR from any PR that makes the change.
