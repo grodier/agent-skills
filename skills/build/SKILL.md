@@ -2,7 +2,7 @@
 name: build
 description: Build a slice issue or a whole spec into reviewed, CI-green PRs, one per slice.
 disable-model-invocation: true
-version: 0.3.0
+version: 0.4.0
 ---
 
 Take a slice issue, or a spec issue with slice sub-issues, to PRs that pass CI and wait only on the user. Read the repo's `## Agent skills` block; if it lacks Check, Tracker or Tiers, ask for those once and add them.
@@ -21,10 +21,11 @@ Independent ready slices go to parallel subagents, each in its own worktree. Eac
 2. Reads the slice, its spec, and the glossary and ADRs that touch it.
 3. Implements behaviour first, testing through the public interface. A bug fix starts with a test that goes **red** on the bug. Expected values come from the spec or a worked example, never recomputed from the code.
 4. Runs the repo's Check until it passes. Every acceptance check has its evidence.
-5. Runs the `review` skill in a fresh subagent on the diff and the slice, and its comment pass in a second one. Fixes every finding marked fix, then reruns Check. Note the effort level each subagent ran at.
-6. Reviews the fixes: both passes again, in fresh subagents, on the fix commits only. At most 2 rounds after the first; findings still open after that go in the PR body as a hand-back.
+5. Runs the `review` skill in a fresh subagent on the diff and the slice, and its comment pass in a second one. Fixes every finding marked fix, then reruns Check. A finding that adds behaviour beyond the slice's acceptance checks is out of scope, whatever its disposition: file it as a follow-up issue instead. Note the effort level each subagent ran at.
+6. Reviews the fixes: both passes again, in fresh subagents, on the fix commits only. At most 2 rounds after the first; findings still open after that are questions for step 7.
+7. Brings every question still open to the user in the session (a subagent returns them to the main session to ask): unresolved findings, choices the issue didn't settle, wording that disagrees with the spec. Each carries your recommended answer. Apply the answers before opening the PR.
 
-Done when Check passes on the final commit and every review finding is fixed, kept with a reason, or handed back.
+Done when Check passes on the final commit, every review finding is fixed, kept with a reason or filed as a follow-up, and the user has answered every open question. The PR body asks the reviewer nothing.
 
 ## 3. Open the PR
 
