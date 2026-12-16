@@ -2,7 +2,7 @@
 name: retro
 description: Retrospective on recent work: score PRs, find what slowed or misled the agent, and propose one change to the repo's environment or to these skills.
 disable-model-invocation: true
-version: 0.2.0
+version: 0.2.1
 ---
 
 Look back over a window of work (default: since the last retro, or 7 days) and leave the environment better for the next run. Load `plain-language` for the report.

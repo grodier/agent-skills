@@ -6,8 +6,10 @@
 set -euo pipefail
 repo=$1 since=$2
 
-# Lines that start (after whitespace) with a common comment marker.
-comment_re='^\+[[:space:]]*(//|#|/\*|\*|<!--|--|;|""")'
+# Lines that start (after whitespace) with a common comment marker. A SQL
+# `--` needs a space or line end after it, so CSS custom properties
+# (`--tomato: ...`) don't count.
+comment_re='^\+[[:space:]]*(//|#|/\*|\*|<!--|--([[:space:]]|$)|;|""")'
 
 page=1
 while :; do
