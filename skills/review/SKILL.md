@@ -1,7 +1,7 @@
 ---
 name: review
-description: Review a diff before a PR is opened, or anyone's PR when asked: does it work and match the ask, then design, tests, comments and repo conventions.
-version: 0.2.0
+description: Review a diff before a PR is opened, or anyone's PR when asked: does it work and match the ask, then design, tests, comments and repo conventions, with separate passes for comments and for over-engineering.
+version: 0.3.0
 ---
 
 Judge a change against what was asked and how this codebase should grow. Bugs found by the built-in code review stay there; this review owns fit, design and craft. Load `plain-language` for the findings.
@@ -19,7 +19,7 @@ Run in a fresh subagent when called from a build, so the reviewer sees only thes
 Stop deeper axes from burying a failure on an earlier one.
 
 1. **Works and matches the ask.** Each acceptance check is met and its evidence is real (test exists and asserts it; screenshot shows it). Nothing out of scope slipped in. Behaviour the ask implies but didn't state is handled or flagged.
-2. **Design.** Logic sits behind a public interface that can be tested without its internals. Dependencies are passed in rather than reached for (inversion of control, dependency injection) where that makes testing or change easier. Repetition is removed where the copies would change together, and left where they would drift apart. Say what should be refactored, now or as a follow-up, and why.
+2. **Design.** Organisation, naming and over-engineering get their own pass, below. This axis owns interfaces and dependencies: logic sits behind a public interface that can be tested without its internals. Dependencies are passed in rather than reached for (inversion of control, dependency injection) where that makes testing or change easier. Repetition is removed where the copies would change together, and left where they would drift apart. Say what should be refactored, now or as a follow-up, and why.
 3. **Tests.** Each test goes through the public interface and would fail if the behaviour broke and survive a refactor that kept it. Expected values come from an independent source, never recomputed from the code (a **tautology**). Tests pinned to markup, class names or private helpers are findings.
 4. **Comments and docs.** Comments get their own pass, below; leave them to it. New docs only where a reader would otherwise be stuck; the PR holds the rest.
 5. **Conventions.** Every rule in the conventions doc, glossary terms used for names, ADRs respected or explicitly superseded.
@@ -34,6 +34,19 @@ Run in its own fresh subagent, alongside the review, given only the diff and the
 
 Report every comment as **cut** (a fix finding) or **keep** with the rule-1 reason in a few words. Comments the repo's tools require, such as Go package comments, are keeps. Done when every listed line has a verdict.
 
+## Design pass
+
+Run in its own fresh subagent, alongside the review and the comment pass. Give it the diff, the ask, [DESIGN.md](DESIGN.md) and the repo's conventions doc. It judges code organisation, naming, maintainability and over-engineering: is this the simplest change that meets the ask, and will the next person find it easy to read and change?
+
+1. List every type, function, method, field, file, template, style rule set and helper the diff adds or renames.
+2. The default for each is **unneeded**. Keep one only if all three hold:
+   - the ask needs it, or it removes more than it adds;
+   - a simpler form (a plain value, an existing helper, one field, no layer) wouldn't do;
+   - its name says what it is to someone who hasn't seen the diff. Test it: from a call site alone, write what you'd guess the item does. If the guess isn't its job, the name fails.
+3. Apply every rule in DESIGN.md and the conventions doc. A rule applies only where its reason holds for this case.
+
+Report each listed item as **keep**, with the reason in a few words, or as a finding. Also list the DESIGN.md rules that fired, by number, for `/retro`. Done when every listed item has a verdict.
+
 ## Findings
 
 Each finding: file and line, what is wrong, why it matters, and a disposition:
@@ -41,6 +54,8 @@ Each finding: file and line, what is wrong, why it matters, and a disposition:
 - **consider**: worth changing; the author decides.
 - **check**: mechanical enough for a linter or test; name the rule. `/retro` collects these.
 
+A finding that would add a type, method, field or layer says what it removes, or why the simpler form fails (DESIGN.md rule 8).
+
 Lead with a one-line verdict: ready, ready after fixes, or rethink (with the reason).
 
-Done when every axis has been applied to every changed file, the comment pass has a verdict for every added comment, and each finding carries a disposition. On another person's PR, post comments only when the user asks; otherwise reply with the findings.
+Done when every axis has been applied to every changed file, the comment pass has a verdict for every added comment, the design pass has a verdict for every added item, and each finding carries a disposition. On another person's PR, post comments only when the user asks; otherwise reply with the findings.
