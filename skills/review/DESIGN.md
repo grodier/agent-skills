@@ -4,12 +4,12 @@ The design pass applies these to every diff, on top of the repo's own convention
 
 A rule applies only where its reason holds. Breaking one is a **fix**; a call that comes down to taste is a **consider**.
 
-1. **Name things for a reader who hasn't seen the diff.** If a name makes a reader ask "what is this?", it's wrong. Name the job or the thing, not where it first appears.
-   *Why:* names are read far more than written, and a vague one spreads to every caller. *Source:* recipe-box#81, `bar`, `barPage` and `initial`.
+1. **Name things for a reader who hasn't seen the diff.** If a name makes a reader ask "what is this?", it's wrong. Name the job or the thing, not where it first appears or where it sits on screen: a position like "under" or "top" changes with the screen width.
+   *Why:* names are read far more than written, and a vague one spreads to every caller. *Source:* recipe-box#81, `bar`, `barPage` and `initial`; recipe-box#108, `UnderTab`.
 2. **A helper returns data and an error; its caller decides the response.** A helper that builds data doesn't also write an error page or log and swallow the error.
    *Why:* the response depends on the caller (an HTML page, JSON, a retry), and a helper that writes it can't be reused or tested alone. *Source:* recipe-box#81, a page-data helper that called `serverError`.
-3. **Data belongs to what owns it, not to the first place it's shown.** If the page shows a value too, it sits on the page's data, not nested under one component.
-   *Why:* the next component that shows it otherwise reaches through the first. *Source:* recipe-box#81, the space nested under the top bar.
+3. **Data belongs to what owns it, not to the first place it's shown.** A value about a thing is a field on that thing's type. A page's data holds the domain values it is about, named for what they are, and the view derives each control from them; it holds no field named for the one control that uses it.
+   *Why:* the next component or control that needs the value otherwise reaches through the first, or repeats it. *Source:* recipe-box#81, the space nested under the top bar; recipe-box#90, a space's key kept beside the space; recipe-box#113, `AddTo`, the Add button's answer, where the page was about a filtered space.
 4. **One field over one method per case.** When a choice will gain more values, store the value and compare it where it's used. Don't add one predicate per value.
    *Why:* each new case should be a value, not new API. *Source:* recipe-box#81, `SettingsIsCurrent`, which needed a method per link.
 5. **Change the rule; don't add a second one that undoes it.** If a style, default or layer has to be taken back off in some cases, it's set at the wrong level.
@@ -22,3 +22,9 @@ A rule applies only where its reason holds. Breaking one is a **fix**; a call th
    *Why:* review suggestions that each added a little left the code more complex than the ask needed. *Source:* recipe-box#81, a nested data struct and a per-link method, both from review suggestions and both undone.
 9. **A convention applies only where its reason holds.** Before applying a rule, check its reason against this case, not just its wording.
    *Why:* a rule applied by wording adds things nobody needs. *Source:* recipe-box#81, a back link on a page the top bar already leads to.
+10. **Build for the users, data and clients that exist.** No redirects for addresses nobody has, migrations of data nobody stored, or options for callers that don't exist yet. When the ask itself asks for one, raise it as a **consider** against the ask.
+   *Why:* each is code to read, test and keep working for a case that never comes. *Source:* recipe-box#113, a redirect from an old address in an app with no users, written into the spec.
+11. **Delete a wrapper once it only returns a constant or passes one call through.** When a change shrinks a helper to that, the change removes it and its callers use the value or call directly.
+   *Why:* a name for a fixed value makes the reader look it up, and asks for a name for every other value. *Source:* recipe-box#113, `landingPath` and `recipesPath`, both just `"/recipes"`.
+12. **Things of the same kind get the same mechanism.** Two pages, handlers or stores doing the same job get their data the same way. A difference needs a reason the code can name.
+   *Why:* a reader who learns one expects the other to match, and the odd one out is where bugs hide. *Source:* recipe-box#90, Settings loading its space one way and the space pages another.
