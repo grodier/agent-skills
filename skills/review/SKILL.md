@@ -1,7 +1,7 @@
 ---
 name: review
 description: Review a diff before a PR is opened, or anyone's PR when asked: does it work and match the ask, then design, tests, comments and repo conventions, with separate passes for comments and for over-engineering.
-version: 0.4.0
+version: 0.5.0
 ---
 
 Judge a change against what was asked and how this codebase should grow. Bugs found by the built-in code review stay there; this review owns fit, design and craft. Load `plain-language` for the findings.
