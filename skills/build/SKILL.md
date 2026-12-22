@@ -2,7 +2,7 @@
 name: build
 description: Build a slice issue or a whole spec into reviewed, CI-green PRs, one per slice.
 disable-model-invocation: true
-version: 0.5.0
+version: 0.6.0
 ---
 
 Take a slice issue, or a spec issue with slice sub-issues, to PRs that pass CI and wait only on the user. Read the repo's `## Agent skills` block; if it lacks Check, Tracker or Tiers, ask for those once and add them.
@@ -12,6 +12,8 @@ Take a slice issue, or a spec issue with slice sub-issues, to PRs that pass CI a
 List the target's slices and their state (merged, PR open, not started) and `Blocked by` links. A slice is **ready** when each blocker is merged, or has an open PR and the stack below it is under 3 deep (see [STACKING.md](STACKING.md)).
 
 If a slice has no acceptance checks: for a small, obvious fix, write 1–3 into the issue yourself and carry on; otherwise stop and recommend `/plan`.
+
+If a slice has more than 3 acceptance checks, don't build it yet, even if it came from `/plan`: issues grow after they're sliced. Propose a split to the user, one line per new slice with its checks and what blocks it, each within the limits in plan's [SLICING.md](../plan/SLICING.md). Once they approve, create the issues and build those. Build the slice whole only if the user says so. Other ready slices carry on meanwhile.
 
 ## 2. Build each ready slice
 
@@ -46,8 +48,8 @@ Auto-merge stays off until the user turns it on for `tier:auto`.
 
 ## 5. Report
 
-Reply with one table: slice, PR, tier, state (green and waiting for you / merged / handed back: why / blocked on #N).
+Reply with one table: slice, PR, tier, state (green and waiting for you / merged / handed back: why / split proposed / blocked on #N).
 
 "Green and waiting for you" means every step in section 2 ran on the PR's final commit, including the review passes on the last fix, and CI passed on it. If a step didn't run, the state is "not ready: <step> not run", and the next action is to run it, not to describe the gap. A limit outside the slice, such as a feature that waits on another issue, goes in the PR as a known limit; it never excuses a skipped step.
 
-Done when every slice in the target is merged, green and waiting on the user, handed back with a one-line ask, or blocked with its reason.
+Done when every slice in the target is merged, green and waiting on the user, handed back with a one-line ask, waiting on the user to approve a split, or blocked with its reason.
