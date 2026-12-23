@@ -2,7 +2,7 @@
 name: plan
 description: Shape an idea into a spec and buildable slice issues before any code is written.
 disable-model-invocation: true
-version: 0.3.0
+version: 0.3.1
 ---
 
 Turn an idea into work an agent can build without asking you anything. Planning ends when every slice names what "done" looks like and how it will be shown.
@@ -17,18 +17,7 @@ Done when you can state, in two sentences, what exists today and what the user w
 
 ## 2. Grill
 
-Walk the design tree in rounds. A round is one message holding every question that is ready to ask: a decision for the user whose answer depends on no other open question. If one answer would change another question or its options, the second waits for a later round.
-
-Number the questions and keep related ones together under a short heading. Continue the numbering across rounds, so "Q4" always means one question. Word each so "yes" accepts your recommendation:
-
-```markdown
-### <what these questions are about>
-
-**Q1. <short title>** <the question, with lettered options if there are more than two>
-Recommended: <answer>, because <why>.
-```
-
-The user can answer in any form: "yes to all", "yes except Q3: b", or a paragraph. "Yes to all" accepts every recommendation in the round. A question they skip stays open: ask it again in the next round, never assume it. After each reply, work out what the answers settled, changed or opened, then send the next round.
+Walk the design tree in rounds, asked as [ROUNDS.md](ROUNDS.md) describes.
 
 Classify every decision as a **door**:
 - **One-way**: hard to reverse or felt by users — data model and migrations, public API or URLs, deleting data, new dependencies, anything a user sees or does differently. The user decides.
