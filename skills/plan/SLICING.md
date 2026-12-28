@@ -24,6 +24,9 @@ Each slice gets one tier; when in doubt, take the more cautious one.
 ```markdown
 Part of #<spec>. Blocked by: #<n> (or "none")
 
+## Problem
+What goes wrong or is missing today, with one real example. Explain any idea the reader needs. 1–3 sentences.
+
 ## What to build
 The end-to-end behaviour, in plain words.
 
