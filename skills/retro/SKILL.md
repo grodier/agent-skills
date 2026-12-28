@@ -2,7 +2,7 @@
 name: retro
 description: Retrospective on recent work: score PRs, find what slowed or misled the agent, and propose one change to the repo's environment or to these skills.
 disable-model-invocation: true
-version: 0.3.0
+version: 0.4.0
 ---
 
 Look back over a window of work (default: since the last retro, or 7 days) and leave the environment better for the next run. Load `plain-language` for the report.
@@ -31,10 +31,12 @@ Look in each category; a finding needs evidence from step 1.
 - **Automated checks:** a mistake a linter, test or CI job could have caught; a listed check that sits unwired. A recurring `check` finding becomes a rule in the repo's own linter or test suite. Count uses of each escape hatch a check allows (such as `// Why:` comments); a rising count is the case for removing the hatch.
 - **Conventions:** a judgement call review missed or applied inconsistently; a rule that never fires.
 - **Design rules:** each owner comment on organisation, naming, over-engineering or idiom that the design pass didn't raise. Each becomes one of:
-  - a new rule in review's `DESIGN.md`, if it holds in any language and repo;
+  - a new rule in review's `DESIGN.md`, if it holds in any language and repo. Test it: describe a violation in a different kind of project, such as a renderer for a rule from a web app. If you can't, it belongs in the repo's conventions doc;
   - a sharper wording of a rule that should have fired;
   - a test or lint, if it's mechanical;
   - a line in the repo's conventions doc, if it's about that repo's own structure or language.
+
+  A rule in `DESIGN.md` stands on its own: the rule, *Why*, and an *Example* the reader can follow without opening anything. No issue, PR or repo references; name the PR behind it in the commit message instead. Vary the kinds of project the examples come from.
 
   Count the rules that fired, from scorecards' `design.rules`. A rule that hasn't fired in four retros is a candidate for deletion.
 - **Navigation:** time spent finding a file or fact a pointer in the Agent skills block or the knowledge base would have given.
