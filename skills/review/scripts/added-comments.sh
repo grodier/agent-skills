@@ -20,7 +20,7 @@ awk '
     tail = ""
     if (match(text, /[ \t]\/\/ /)) tail = substr(text, RSTART + 1)
     else if (path ~ /(\.ya?ml|\.sh|Makefile|\.toml|\.py|\.rb)$/ && match(text, /[ \t]# /)) tail = substr(text, RSTART + 1)
-    if (t ~ /^(\/\/|\/\*|<!--|""")/ ) c = t
+    if (t ~ /^(\/\/|\/\*|<!--|\{\{-? ?\/\*|""")/ ) c = t
     else if (t ~ /^\*/ && path !~ /\.(ya?ml|md)$/) c = t
     else if (t ~ /^#/ && path !~ /\.(go|ts|js|tsx|jsx|css)$/) c = t
     else if (t ~ /^--/ && path ~ /\.sql$/) c = t
