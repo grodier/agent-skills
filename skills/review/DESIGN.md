@@ -30,3 +30,5 @@ A rule applies only where its reason holds. Breaking one is a **fix**; a call th
    *Why:* a reader who learns one expects the other to match, and the odd one out is where bugs hide. *Source:* recipe-box#90, Settings loading its space one way and the space pages another.
 13. **A field is filled every time its type is loaded, or it isn't on the type.** If only some queries fill it, fill it in all of them or return it separately. A comment saying who fills it is the sign.
    *Why:* an unfilled field looks like a real zero, so a reader takes "not loaded" for "none". *Source:* recipe-box#121, `CookCount` and `LastCooked`, which only lists of recipes filled.
+14. **Build a conditional list by adding to it.** Start with what every case needs, then add the extras inside the condition. Don't write out the whole list once per branch. A type annotation needed only to make the branches agree is a sign of this.
+   *Why:* the reader has to compare the branches to find the difference, and shared items are repeated. *Source:* groundwork#38, `(&[_], &[_])` for Vulkan's layers and extensions.
