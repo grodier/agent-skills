@@ -1,11 +1,11 @@
 ---
 name: discover
-description: Work a big, vague idea into agreed direction and building blocks that /plan can take one at a time, over as many sessions as it needs.
+description: Work a big, vague idea into agreed direction and building blocks that /shape can take one at a time, over as many sessions as it needs.
 disable-model-invocation: true
-version: 0.1.0
+version: 0.1.1
 ---
 
-Take an idea too big or too vague for `/plan` and find its shape. The result is a **map**: one issue holding what is agreed, what is only assumed, what is open, and the **building blocks**, the parts of the idea that can each be planned on their own. Discovery stops at blocks: no slice issues, specs or production code.
+Take an idea too big or too vague for `/shape` and find its outline. The result is a **map**: one issue holding what is agreed, what is only assumed, what is open, and the **building blocks**, the parts of the idea that can each be planned on their own. Discovery stops at blocks: no slice issues, specs or production code.
 
 Load `plain-language` before writing anything the user reads. Read the repo's `## Agent skills` block; if it lacks Tracker, ask for it once and add it. With no repo yet, start anyway and keep the map in the conversation; before the session ends, ask where it should live.
 
@@ -14,7 +14,7 @@ Load `plain-language` before writing anything the user reads. Read the repo's `#
 Look for the map: the link the user gave, or the open issue labelled `discovery`.
 
 - **It exists:** read it, and any spec, PR or experiment that cites it. Say where things stand in five lines or fewer: what is agreed, what changed since last time, what this session could settle. If the user named no topic, recommend one.
-- **It doesn't:** read what the user gave you and any related repo. Say in two or three sentences what you think they want and why, so they can correct it. If the work is already clear enough to say what the user will see when it ships, recommend `/plan` and stop.
+- **It doesn't:** read what the user gave you and any related repo. Say in two or three sentences what you think they want and why, so they can correct it. If the work is already clear enough to say what the user will see when it ships, recommend `/shape` and stop.
 
 ## 2. Go wide
 
@@ -22,7 +22,7 @@ On a new map, cover the whole idea before going deep on any part. Settle first w
 
 ## 3. Grill in rounds
 
-Ask in rounds, as plan's [ROUNDS.md](../plan/ROUNDS.md) describes, with these differences:
+Ask in rounds, as shape's [ROUNDS.md](../shape/ROUNDS.md) describes, with these differences:
 
 - **Size.** Discovery can have thirty questions ready at once. Ask the five to seven that settle the most others, and list the rest by title so the user can pull one forward.
 - **Questions only the user can answer** (what they want, why, what they'd be proud of, what they'd give up) get no recommendation, because a suggested answer tends to become the answer. Offer two or three contrasting examples to react to, and mark the question **Yours**. "Yes to all" doesn't cover it.
@@ -64,6 +64,6 @@ Stop when the user does, or when a block is ready; the map doesn't have to be fi
 
 - what this session agreed, and what it overturned;
 - sources you couldn't reach, and what each would have answered;
-- the next step, as a command to run: `/plan <block>, from <map link>`, `/teach <topic>`, or `/discover <map link>` with the question to pick up.
+- the next step, as a command to run: `/shape <block>, from <map link>`, `/teach <topic>`, or `/discover <map link>` with the question to pick up.
 
 Done when the map matches the conversation and someone who missed it could carry on from the map alone.
