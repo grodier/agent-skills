@@ -2,7 +2,7 @@
 name: shape
 description: Shape an idea into a spec and buildable slice issues before any code is written.
 disable-model-invocation: true
-version: 0.4.0
+version: 0.5.0
 ---
 
 Turn an idea into work an agent can build without asking you anything. Planning ends when every slice names what "done" looks like and how it will be shown.

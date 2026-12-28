@@ -1,7 +1,7 @@
 ---
 name: plain-language
 description: Writing guide for anything a person reads. Load before writing a PR description, issue, spec, commit message, doc, code comment, review finding, or explanation.
-version: 0.2.0
+version: 0.3.0
 ---
 
 Write for one busy reader, often on a phone, who knows the project but not this session. They should finish knowing what happened and what, if anything, they must do.
@@ -35,7 +35,7 @@ Rewrite when clustered:
 
 ## By kind
 
-- **PR description:** what changed for the user (1–3 lines), the evidence table, anything the reviewer must decide. About 12 lines before the table.
+- **PR description:** the problem first: what went wrong or was missing, with one real example. Then what the PR does about it. Explain any idea the reader needs before using it. After that, the evidence table and anything the reviewer must decide. About 12 lines before the table.
 - **Issue or spec:** follow the template the calling skill gives; plain words in "What you'll see".
 - **Commit message:** imperative subject under 72 characters; a body only for why.
 - **Code comment:** only what the reader can't get from the declaration, its types and its names: a reason, a trap, or on public API what a caller must know. If the code needs a comment to say what, rename or restructure instead.
