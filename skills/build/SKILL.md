@@ -2,7 +2,7 @@
 name: build
 description: Build a slice issue or a whole spec into reviewed, CI-green PRs, one per slice.
 disable-model-invocation: true
-version: 0.6.0
+version: 0.7.0
 ---
 
 Take a slice issue, or a spec issue with slice sub-issues, to PRs that pass CI and wait only on the user. Read the repo's `## Agent skills` block; if it lacks Check, Tracker or Tiers, ask for those once and add them.
@@ -20,7 +20,7 @@ If a slice has more than 3 acceptance checks, don't build it yet, even if it cam
 Independent ready slices go to parallel subagents, each in its own worktree. Each one:
 
 1. Branches from `main`, or from its blocker's branch when stacking.
-2. Reads the slice, its spec, and the glossary and ADRs that touch it.
+2. Reads the slice, its spec, and the glossary and ADRs that touch it. Changes a glossary line only when what the term means changed, by the rule in plan's [KNOWLEDGE.md](../plan/KNOWLEDGE.md).
 3. Implements behaviour first, testing through the public interface. A bug fix starts with a test that goes **red** on the bug. Expected values come from the spec or a worked example, never recomputed from the code.
 4. Runs the repo's Check until it passes. Every acceptance check has its evidence.
 5. Runs the `review` skill in a fresh subagent on the diff and the slice, its comment pass in a second and its design pass in a third. Fixes every finding marked fix, then reruns Check. A finding that adds behaviour beyond the slice's acceptance checks is out of scope, whatever its disposition: file it as a follow-up issue instead. Note the effort level each subagent ran at.
@@ -32,7 +32,7 @@ Done when every step above ran on the final commit, Check passes on it, every re
 ## 3. Open the PR
 
 - Title: the slice outcome. Body via `plain-language`: what changed for the user, an evidence table (acceptance check → evidence), the door and blast radius, `Stacked on #N` when stacked, `Closes #<slice>`.
-- UI changes: screenshots before and after with the repo's Screenshots command.
+- UI changes: screenshots before and after with the repo's Screenshots command, displayed in the body as images, never as links to open. Before and after sit side by side, phone size first; put computer sizes in a `<details>`. On GitHub, commit the PNGs, remove them in the next commit, and embed each one with `<img src="https://github.com/<owner>/<repo>/raw/<commit SHA>/<path>" width="260" alt="...">`: a `/blob/` address doesn't display. After posting, check that every image loads.
 - Label with the slice's tier; raise it if the diff turned out riskier, never lower it.
 - End the body with the scorecard from [SCORECARD.md](SCORECARD.md).
 

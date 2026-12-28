@@ -12,7 +12,7 @@ Lives where the repo's `Knowledge` field points. Create files only when there is
 
 ## Glossary (`GLOSSARY.md`)
 
-One line per domain term: the term, what it means to a user, terms it is not, and the code identifier it maps to (or "not in code yet"). No implementation details. Add a term when the grill sharpened it; correct a term the conversation showed was wrong. Use glossary terms in specs, issues, code names and tests.
+One line per domain term: the term, what it means to a user, terms it is not, and the code identifier it maps to (or "not in code yet"). No implementation details: page addresses, limits, who may change what, and how a page behaves belong in the code or the issue. A slice that changes how something works, but not what its name means, leaves its line alone. Add a term when the grill sharpened it; correct a term the conversation showed was wrong. Use glossary terms in specs, issues, code names and tests.
 
 Once a term exists in code, the identifier is the source of truth: rename the entry with the code, and delete an entry whose identifier is gone.
 
