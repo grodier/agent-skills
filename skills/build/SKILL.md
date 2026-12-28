@@ -20,7 +20,7 @@ If a slice has more than 3 acceptance checks, don't build it yet, even if it cam
 Independent ready slices go to parallel subagents, each in its own worktree. Each one:
 
 1. Branches from `main`, or from its blocker's branch when stacking.
-2. Reads the slice, its spec, and the glossary and ADRs that touch it.
+2. Reads the slice, its spec, and the glossary and ADRs that touch it. Changes a glossary line only when what the term means changed, by the rule in plan's [KNOWLEDGE.md](../plan/KNOWLEDGE.md).
 3. Implements behaviour first, testing through the public interface. A bug fix starts with a test that goes **red** on the bug. Expected values come from the spec or a worked example, never recomputed from the code.
 4. Runs the repo's Check until it passes. Every acceptance check has its evidence.
 5. Runs the `review` skill in a fresh subagent on the diff and the slice, its comment pass in a second and its design pass in a third. Fixes every finding marked fix, then reruns Check. A finding that adds behaviour beyond the slice's acceptance checks is out of scope, whatever its disposition: file it as a follow-up issue instead. Note the effort level each subagent ran at.
