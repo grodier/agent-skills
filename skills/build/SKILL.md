@@ -2,7 +2,7 @@
 name: build
 description: Build a slice issue or a whole spec into reviewed, CI-green PRs, one per slice.
 disable-model-invocation: true
-version: 0.6.0
+version: 0.7.0
 ---
 
 Take a slice issue, or a spec issue with slice sub-issues, to PRs that pass CI and wait only on the user. Read the repo's `## Agent skills` block; if it lacks Check, Tracker or Tiers, ask for those once and add them.
@@ -32,7 +32,7 @@ Done when every step above ran on the final commit, Check passes on it, every re
 ## 3. Open the PR
 
 - Title: the slice outcome. Body via `plain-language`: what changed for the user, an evidence table (acceptance check → evidence), the door and blast radius, `Stacked on #N` when stacked, `Closes #<slice>`.
-- UI changes: screenshots before and after with the repo's Screenshots command.
+- UI changes: screenshots before and after with the repo's Screenshots command, displayed in the body as images, never as links to open. Before and after sit side by side, phone size first; put computer sizes in a `<details>`. On GitHub, commit the PNGs, remove them in the next commit, and embed each one with `<img src="https://github.com/<owner>/<repo>/raw/<commit SHA>/<path>" width="260" alt="...">`: a `/blob/` address doesn't display. After posting, check that every image loads.
 - Label with the slice's tier; raise it if the diff turned out riskier, never lower it.
 - End the body with the scorecard from [SCORECARD.md](SCORECARD.md).
 
