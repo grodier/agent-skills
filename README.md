@@ -1,17 +1,19 @@
 # agent-skills
 
-Eight skills for a discover → plan → build → review loop that works in any repo, any language.
+Eight skills for a discover → shape → build → review loop that works in any repo, any language.
 
 | Skill | Invoked by | Job |
 |---|---|---|
-| `/discover` | you | Works an idea too big or vague for `/plan` into one map issue: what's agreed, assumed and open, and the building blocks `/plan` takes one at a time. Runs over many sessions. |
-| `/plan` | you | Interview, prototype, then a spec issue split into slice issues with acceptance checks, tiers and blockers. Writes the knowledge base. |
+| `/discover` | you | Works an idea too big or vague for `/shape` into one map issue: what's agreed, assumed and open, and the building blocks `/shape` takes one at a time. Runs over many sessions. |
+| `/shape` | you | Interview, prototype, then a spec issue split into slice issues with acceptance checks, tiers and blockers. Writes the knowledge base. |
 | `/build` | you | Build a slice or a whole spec: one PR per slice, stacked on blockers up to 3 deep, local checks green before every push, one round of CI fixes, then hand back. |
 | `review` | the agent before every PR; you via `/review <PR>` | Does it work and match the ask, then design, tests, comments, repo conventions. Separate passes cut needless comments and over-engineering, the latter against rules grown from past reviews (`DESIGN.md`). |
 | `plain-language` | loaded by the others | How agents write for people. |
 | `/explain` | you | How something works, or why it is the way it is, from the code and the record. |
 | `/teach` | you | Teaches a concept you need for a decision or the work, checks you can use it, and brings it back later from a learning log issue. |
 | `/retro` | you | Score recent PRs, review the workflow and these skills, propose one change. |
+
+`/shape` isn't called `/plan` because Claude Code has its own `/plan`, which can run instead of a skill of that name.
 
 ## The per-repo contract
 
@@ -50,7 +52,7 @@ The Writing core sits in the always-loaded file on purpose: a pointer alone fire
   fi
   if [ -d "$src/skills" ]; then mkdir -p ~/.claude/skills && ln -sfn "$(cd "$src" && pwd)"/skills/* ~/.claude/skills/; fi
   ```
-  Skills you type (`/discover`, `/plan`, `/build`, `/explain`, `/teach`, `/retro`) don't appear in the agent's own skill list; that is expected.
+  Skills you type (`/discover`, `/shape`, `/build`, `/explain`, `/teach`, `/retro`) don't appear in the agent's own skill list; that is expected.
 
 ## Iterating
 
