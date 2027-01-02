@@ -6,9 +6,9 @@ The examples show one case each, from different kinds of project. Look for the r
 
 A rule applies only where its reason holds. Breaking one is a **fix**; a call that comes down to taste is a **consider**.
 
-1. **Name things for a reader who hasn't seen the diff.** If a name makes a reader ask "what is this?", it's wrong. Name the job or the thing, not where it first appears or where it sits on screen: a position like "under" or "top" changes with the screen width. One name means one type: a time and the text made from it don't share a name.
-   *Why:* names are read far more than written, and a vague one spreads to every caller.
-   *Example:* a field called `bar` on a page's data says nothing at the call site; `navigation` does. `lastCooked` is a time in one type and the text "3 days ago" in another: call the text `lastCookedLabel`.
+1. **Name things for a reader who hasn't seen the diff.** If a name makes a reader ask "what is this?", it's wrong. Name the job or the thing, not where it first appears or where it sits on screen: a position like "under" or "top" changes with the screen width. One name means one type: a time and the text made from it don't share a name. Name the lasting job, not today's contents: if the next planned feature would make the name wrong, it's too narrow. Don't fix that with a vague name such as `process` or `handle`, and a job that really is narrow keeps its narrow name.
+   *Why:* names are read far more than written, and a vague one spreads to every caller. A too-narrow one is renamed with each feature, or ends up wrong.
+   *Example:* a field called `bar` on a page's data says nothing at the call site; `navigation` does. `lastCooked` is a time in one type and the text "3 days ago" in another: call the text `lastCookedLabel`. A game's main loop called `draw_until_closed` is wrong once it also moves the camera; `run_main_loop` would have lasted.
 2. **A helper returns data and an error; its caller decides the response.** A helper that builds data doesn't also report the error to the user, or log and swallow it.
    *Why:* the response depends on the caller (an error page, an exit code, a retry), and a helper that makes it can't be reused or tested alone.
    *Example:* `loadConfig()` prints "bad config" and exits, so a test can't call it with a bad file and a server can't keep its old config. Return the error and let `main` print and exit.

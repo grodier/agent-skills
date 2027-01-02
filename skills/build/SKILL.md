@@ -2,7 +2,7 @@
 name: build
 description: Build a slice issue or a whole spec into reviewed, CI-green PRs, one per slice.
 disable-model-invocation: true
-version: 0.8.1
+version: 0.9.0
 ---
 
 Take a slice issue, or a spec issue with slice sub-issues, to PRs that pass CI and wait only on the user. Read the repo's `## Agent skills` block; if it lacks Check, Tracker or Tiers, ask for those once and add them.
@@ -20,7 +20,7 @@ If a slice has more than 3 acceptance checks, don't build it yet, even if it cam
 Independent ready slices go to parallel subagents, each in its own worktree. Each one:
 
 1. Branches from `main`, or from its blocker's branch when stacking.
-2. Reads the slice, its spec, and the glossary and ADRs that touch it. Changes a glossary line only when what the term means changed, by the rule in shape's [KNOWLEDGE.md](../shape/KNOWLEDGE.md).
+2. Reads the slice, its spec, and the glossary and ADRs that touch it. Changes a glossary line only when what the term means changed, by the rule in shape's [KNOWLEDGE.md](../shape/KNOWLEDGE.md). Before writing code, reads rule 1, on names, in review's [DESIGN.md](../review/DESIGN.md).
 3. Implements behaviour first, testing through the public interface. A bug fix starts with a test that goes **red** on the bug. Expected values come from the spec or a worked example, never recomputed from the code.
 4. Runs the repo's Check until it passes. Every acceptance check has its evidence.
 5. Runs the `review` skill in a fresh subagent on the diff and the slice, its comment pass in a second and its design pass in a third. Fixes every finding marked fix, then reruns Check. A finding that adds behaviour beyond the slice's acceptance checks is out of scope, whatever its disposition: file it as a follow-up issue instead. Note the effort level each subagent ran at.
