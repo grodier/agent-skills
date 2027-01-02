@@ -1,7 +1,7 @@
 ---
 name: review
 description: Review a diff before a PR is opened, or anyone's PR when asked: does it work and match the ask, then design, tests, comments and repo conventions, with separate passes for comments and for over-engineering.
-version: 0.8.0
+version: 0.9.0
 ---
 
 Judge a change against what was asked and how this codebase should grow. Bugs found by the built-in code review stay there; this review owns fit, design and craft. Load `plain-language` for the findings.
@@ -43,7 +43,7 @@ Run in its own fresh subagent, alongside the review and the comment pass. Give i
 3. The default for each is **unneeded**. Keep one only if all three hold:
    - the ask needs it, or it removes more than it adds;
    - a simpler form wouldn't do. Write the simplest form you can think of in the code's own terms (the literal, the field on the domain type, the existing helper, no wrapper) and say why it fails here. If you can't say why, it doesn't fail;
-   - its name says what it is to someone who hasn't seen the diff. Test it: from a call site alone, write what you'd guess the item does. If the guess isn't its job, the name fails.
+   - its name says what it is to someone who hasn't seen the diff. Test it: from a call site alone, write what you'd guess the item does. If the guess isn't its job, the name fails. Then ask whether the name would still be right after the next planned feature; if not, it fails too. When the diff renames something because a feature was added, check that the new name won't need the same again.
 4. Apply every rule in DESIGN.md and the conventions doc. A rule applies only where its reason holds for this case.
 
 Report each item as **keep: `<simpler form>` fails because `<reason>`**, or as a finding. A keep without a simpler form tried counts as a finding. Also list the DESIGN.md rules that fired, by number, for `/retro`. Done when every listed item has a verdict.
